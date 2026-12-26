@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+/* Custom cursor desktop-only */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"],
+  body.has-custom-cursor summary {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+/* Spotlight & subtle grid helpers */
+.spotlight-surface {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+}
+
+.spotlight-glow {
+  background: radial-gradient(
+    380px circle at var(--spot-x) var(--spot-y),
+    rgba(56, 139, 255, 0.2),
+    rgba(29, 109, 255, 0.06) 42%,
+    transparent 70%
+  );
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms ease;
+}
+
+html:not(.dark) .spotlight-glow {
+  background: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    rgba(37, 99, 235, 0.14),
+    rgba(59, 130, 246, 0.05) 42%,
+    transparent 70%
+  );
+}
+
+.spotlight-border {
+  background: radial-gradient(
+    260px circle at var(--spot-x) var(--spot-y),
+    rgba(96, 165, 250, 0.65),
+    rgba(37, 99, 235, 0.18) 40%,
+    transparent 72%
+  );
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms ease;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+}
+
+/* Smooth focus visible ring */
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@keyframes serverPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-server-pulse {
+  animation: serverPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-server-pulse,
+  .animate-float-slow {
+    animation: none;
+  }
+}

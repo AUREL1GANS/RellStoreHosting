@@ -1,0 +1,6 @@
+{
+  "name": "Rell Store",
+  "description": "Solusi hosting terbaik untuk kebutuhan RDP Windows, VPS, Game Hosting, dan Panel & Tools dengan performa maksimal dan harga terbaik.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
